@@ -95,7 +95,7 @@ function brandDomain(name,kind='product'){
 }
 function brandMark(name,kind='product'){
  const label=String(name||'?').trim(),initials=(label.match(/[A-Za-zÁÉÍÓÚÜÑ0-9]+/g)||['?']).slice(0,2).map(x=>x[0]).join('').toUpperCase();
- const isBankinter=/bankinter/i.test(label),isFidelity=/fidelity/i.test(label),n=label.toLowerCase();
+ const isBankinter=/bankinter/i.test(label),isFidelity=/fidelity/i.test(label),isING=/\bing\b/i.test(label),n=label.toLowerCase();
  const telefonica=/telef[oó]nica|telefonica/.test(n);
  const logos=[
   [/bbva/,'https://commons.wikimedia.org/wiki/Special:FilePath/BBVA_logo_2025.svg'],
@@ -107,7 +107,7 @@ function brandMark(name,kind='product'){
  const fallback='<span class="brand-fallback '+(isBankinter?'brand-bankinter':'')+'"'+(src?' style="display:none"':'')+'>'+(isBankinter?'bk.':esc(initials))+'</span>';
  const fidelityMark='<svg viewBox="0 0 100 100" role="img" aria-label="Fidelity International"><rect width="100" height="100" rx="12" fill="#e32636"/><path d="M27 19h49v14H43v12h29v13H43v23H27z" fill="#fff"/><path d="M43 45h28v12H43z" fill="#fff"/></svg>';
  const telefonicaMark='<svg class="telefonica-mark" viewBox="0 0 100 100" role="img" aria-label="Telefónica"><g fill="#0066FF"><circle cx="20" cy="20" r="13"/><circle cx="50" cy="20" r="13"/><circle cx="80" cy="20" r="13"/><circle cx="50" cy="50" r="13"/><circle cx="50" cy="80" r="13"/></g></svg>';
- return '<span class="brand-mark '+(kind==='entity'?'brand-entity':'brand-product')+'">'+(isFidelity?fidelityMark:telefonica?telefonicaMark:src?'<img src="'+src+'" alt="'+esc(label)+'" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'grid\'">'+fallback:fallback)+'</span>';
+ return '<span class="brand-mark '+(kind==='entity'?'brand-entity':'brand-product')+(isING?' brand-ing':'')+'">'+(isFidelity?fidelityMark:telefonica?telefonicaMark:src?'<img src="'+src+'" alt="'+esc(label)+'" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'grid\'">'+fallback:fallback)+'</span>';
 }
 function productSourcePanel(p){
  if(account(p))return '<div class="source-panel"><b>Origen del saldo</b><span>Introducción manual · No utiliza una fuente de cotización automática.</span></div>';
