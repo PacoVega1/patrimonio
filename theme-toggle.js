@@ -141,6 +141,45 @@
       -webkit-font-smoothing:auto;
       text-rendering:auto;
     }
+
+    /* Legibilidad general de tablas y cifras en modo claro y oscuro.
+       No modifica dimensiones, colores de rendimiento ni estructura. */
+    body,.modalbox,button,input,select,textarea{
+      font-family:"Segoe UI Variable","Segoe UI",Arial,sans-serif!important;
+      -webkit-font-smoothing:auto!important;
+      -moz-osx-font-smoothing:auto!important;
+      text-rendering:geometricPrecision!important;
+    }
+    .ptable tbody td:nth-child(n+2):nth-child(-n+9),
+    .history tbody td:not(:first-child),
+    .category-metric b,.entity-cash-chip b,
+    .entity-head-content b,.total,.stat b{
+      font-family:"Segoe UI Variable","Segoe UI",Arial,sans-serif!important;
+      font-size:14.5px!important;
+      font-weight:650!important;
+      letter-spacing:0!important;
+      font-variant-numeric:tabular-nums lining-nums!important;
+      font-feature-settings:"tnum" 1,"lnum" 1!important;
+      text-rendering:geometricPrecision!important;
+    }
+    .category-metric b,.entity-cash-chip b,.entity-head-content b{
+      font-size:20px!important;
+      font-weight:750!important;
+    }
+    .ptable th,.history th{
+      font-family:"Segoe UI Variable","Segoe UI",Arial,sans-serif!important;
+      font-weight:800!important;
+      letter-spacing:.1px!important;
+      text-rendering:geometricPrecision!important;
+    }
+    body.dark-mode .ptable tbody td:nth-child(n+2):nth-child(-n+9),
+    body.dark-mode .history tbody td:not(:first-child){
+      color:#f4f7fc!important;
+      font-weight:650!important;
+    }
+    body.dark-mode .ptable th,body.dark-mode .history th{
+      color:#e0e9f5!important;
+    }
   `;
 
   const style=document.createElement('style');style.id='patrimonio-dark-theme';style.textContent=css;document.head.appendChild(style);
