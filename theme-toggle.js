@@ -180,6 +180,48 @@
     body.dark-mode .ptable th,body.dark-mode .history th{
       color:#e0e9f5!important;
     }
+
+    /* Texto de categorías y encabezados: más limpio, menos pesado y legible. */
+    .category-head h3,.entity-investment-title h3,.entity-accounts-title h3,
+    .entity-name,.entity-investment-title span,.entity-accounts-title span,
+    .category-title,.pname,.pill{
+      font-family:Arial,Helvetica,sans-serif!important;
+      text-rendering:auto!important;
+      -webkit-font-smoothing:auto!important;
+      -moz-osx-font-smoothing:auto!important;
+      letter-spacing:0!important;
+    }
+    .category-head h3,.entity-investment-title h3,.entity-accounts-title h3{
+      font-size:22px!important;
+      font-weight:750!important;
+      line-height:1.3!important;
+    }
+    .entity-name{
+      font-size:24px!important;
+      font-weight:750!important;
+      line-height:1.25!important;
+    }
+    .entity-investment-title span,.entity-accounts-title span{
+      font-size:14px!important;
+      font-weight:600!important;
+      line-height:1.4!important;
+    }
+    .ptable tbody td:first-child .pname,
+    .ptable tbody td:first-child strong{
+      font-size:14px!important;
+      font-weight:700!important;
+      line-height:1.35!important;
+    }
+    .pill{
+      font-size:12px!important;
+      font-weight:700!important;
+      line-height:1.35!important;
+    }
+    body.dark-mode .category-head h3,
+    body.dark-mode .entity-investment-title h3,
+    body.dark-mode .entity-accounts-title h3{
+      color:#bdf2d5!important;
+    }
   `;
 
   const style=document.createElement('style');style.id='patrimonio-dark-theme';style.textContent=css;document.head.appendChild(style);
