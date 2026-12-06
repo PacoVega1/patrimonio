@@ -21,16 +21,33 @@
     return label;
   }
 
-  function setAppUpdatedTimestamp(){
+  async function setAppUpdatedTimestamp(){
     const label = updateLastQuotesTimestamp();
     if (!label) return;
-    const now = new Date();
-    const stamp = new Intl.DateTimeFormat('es-ES', {
-      day: '2-digit', month: '2-digit', year: 'numeric',
-      hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
-    }).format(now);
-    label.textContent = 'Última actualización de Patrimonio: ' + stamp;
-    label.title = 'Fecha y hora en que se ha ejecutado la actualización de la aplicación, independientemente de que hayan cambiado las cotizaciones.';
+    try {
+      // La fecha procede del último éxito real guardado por el servidor, nunca de la hora de acceso.
+      const r = await db.from('productos_fuentes')
+        .select('ultima_respuesta_correcta')
+        .not('ultima_respuesta_correcta','is',null)
+        .order('ultima_respuesta_correcta',{ascending:false})
+        .limit(1);
+      if (r.error) throw r.error;
+      const value = r.data && r.data[0] && r.data[0].ultima_respuesta_correcta;
+      if (!value) {
+        label.textContent = 'Última actualización de Patrimonio: sin actualizaciones registradas';
+        label.title = 'Todavía no hay una actualización correcta registrada.';
+        return;
+      }
+      const stamp = new Intl.DateTimeFormat('es-ES', {
+        day:'2-digit',month:'2-digit',year:'numeric',
+        hour:'2-digit',minute:'2-digit',hourCycle:'h23'
+      }).format(new Date(value));
+      label.textContent = 'Última actualización de Patrimonio: ' + stamp;
+      label.title = 'Fecha y hora del último dato actualizado correctamente.';
+    } catch (e) {
+      label.textContent = 'Última actualización de Patrimonio: no disponible';
+      label.title = 'No se pudo consultar la fecha de la última actualización real.';
+    }
   }
 
   function installButton(){
@@ -54,7 +71,7 @@
     if (capture) top.appendChild(capture);
     if (logout) top.appendChild(logout);
     const timestampLabel = updateLastQuotesTimestamp();
-    if (timestampLabel && timestampLabel.textContent.includes('pendiente')) setAppUpdatedTimestamp();
+    if (timestampLabel) setAppUpdatedTimestamp();
     if (!document.getElementById('refreshValuesResponsiveStyle')) {
       const style = document.createElement('style');
       style.id = 'refreshValuesResponsiveStyle';
@@ -85,6 +102,7 @@
       const data = response.data || {};
       if (!data.ok && data.error) throw new Error(data.error);
       const resumen = data.resumen || {};
+      if (Number(resumen.actualizados || 0) > 0) await setAppUpdatedTimestamp();
       await load();
       const details = data.detalles || [];
       let message = 'Actualización terminada.\nProductos actualizados: ' + (resumen.actualizados || 0) +
