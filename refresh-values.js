@@ -16,7 +16,7 @@
       label.id = 'lastQuotesUpdate';
       label.className = 'last-quotes-update';
       tabs.parentNode.insertBefore(label, tabs);
-      label.innerHTML = '<span class="last-update-dot" aria-hidden="true"></span><span class="last-update-copy"><strong>Patrimonio actualizado</strong><small>Consultando última actualización…</small></span>';
+      label.innerHTML = '<span class="last-update-dot" aria-hidden="true"></span><span class="last-update-copy"><strong>Patrimonio actualizado</strong><small class="last-update-time">Consultando última actualización…</small><small class="last-update-quote">Consultando fecha de cotización…</small></span>';
     }
     return label;
   }
@@ -26,15 +26,28 @@
     if (!label) return;
     try {
       // La fecha procede del último éxito real guardado por el servidor, nunca de la hora de acceso.
-      const r = await db.from('productos_fuentes')
-        .select('ultima_respuesta_correcta')
-        .not('ultima_respuesta_correcta','is',null)
-        .order('ultima_respuesta_correcta',{ascending:false})
-        .limit(1);
-      if (r.error) throw r.error;
-      const value = r.data && r.data[0] && r.data[0].ultima_respuesta_correcta;
+      const [updateResult, quoteResult] = await Promise.all([
+        db.from('productos_fuentes')
+          .select('ultima_respuesta_correcta')
+          .not('ultima_respuesta_correcta','is',null)
+          .order('ultima_respuesta_correcta',{ascending:false})
+          .limit(1),
+        db.from('productos_fuentes')
+          .select('ultima_fecha_cotizacion')
+          .not('ultima_fecha_cotizacion','is',null)
+          .order('ultima_fecha_cotizacion',{ascending:false})
+          .limit(1)
+      ]);
+      if (updateResult.error) throw updateResult.error;
+      if (quoteResult.error) throw quoteResult.error;
+      const value = updateResult.data && updateResult.data[0] && updateResult.data[0].ultima_respuesta_correcta;
+      const quoteDate = quoteResult.data && quoteResult.data[0] && quoteResult.data[0].ultima_fecha_cotizacion;
+      const fmtDate = value => value ? new Intl.DateTimeFormat('es-ES', {
+        day:'2-digit',month:'2-digit',year:'numeric'
+      }).format(new Date(value)) : 'Sin cotizaciones registradas';
       if (!value) {
-        label.querySelector('small').textContent = 'Todavía no hay actualizaciones registradas';
+        label.querySelector('.last-update-time').textContent = 'Todavía no hay actualizaciones registradas';
+        label.querySelector('.last-update-quote').textContent = 'Última cotización disponible: ' + fmtDate(quoteDate);
         label.classList.add('is-pending');
         label.title = 'Todavía no hay una actualización correcta registrada.';
         return;
@@ -43,11 +56,13 @@
         day:'2-digit',month:'2-digit',year:'numeric',
         hour:'2-digit',minute:'2-digit',hourCycle:'h23'
       }).format(new Date(value));
-      label.querySelector('small').textContent = stamp;
+      label.querySelector('.last-update-time').textContent = stamp;
+      label.querySelector('.last-update-quote').textContent = 'Última fecha de cotización recibida: ' + fmtDate(quoteDate);
       label.classList.remove('is-pending','is-error');
-      label.title = 'Momento en que Patrimonio recibió y guardó correctamente los últimos datos. Cada producto conserva su propia fecha de cotización.';
+      label.title = 'La primera fecha indica cuándo Patrimonio guardó datos correctamente. La segunda indica la fecha más reciente de cotización disponible en las fuentes; cada producto conserva su propia fecha.';
     } catch (e) {
-      label.querySelector('small').textContent = 'No se pudo consultar la fecha';
+      label.querySelector('.last-update-time').textContent = 'No se pudo consultar la fecha';
+      label.querySelector('.last-update-quote').textContent = 'Fecha de cotización no disponible';
       label.classList.add('is-error');
       label.title = 'No se pudo consultar la fecha de la última actualización real.';
     }
@@ -79,11 +94,12 @@
       const style = document.createElement('style');
       style.id = 'refreshValuesResponsiveStyle';
       style.textContent = `
-        .last-quotes-update{display:flex;align-items:center;justify-content:center;gap:11px;width:max-content;max-width:calc(100% - 24px);box-sizing:border-box;margin:3px auto 14px;padding:9px 17px;border:1px solid #cbd9e9;border-radius:12px;background:#f2f6fb;color:#21364f;text-align:left;box-shadow:0 2px 7px rgba(10,25,45,.08);font-family:"Segoe UI",Arial,sans-serif}
-        .last-update-dot{width:9px;height:9px;flex:0 0 9px;border-radius:50%;background:#20b879;box-shadow:0 0 0 3px rgba(32,184,121,.13)}
-        .last-update-copy{display:flex;flex-direction:column;gap:2px;min-width:0}
-        .last-update-copy strong{font-size:12px;font-weight:700;line-height:1.25;letter-spacing:.15px}
-        .last-update-copy small{font-size:14px;font-weight:650;line-height:1.3;font-variant-numeric:tabular-nums}
+        .last-quotes-update{display:flex;align-items:center;justify-content:center;gap:12px;width:max-content;max-width:calc(100% - 24px);box-sizing:border-box;margin:3px auto 14px;padding:11px 20px;border:1px solid #cbd9e9;border-radius:12px;background:#f2f6fb;color:#21364f;text-align:left;box-shadow:0 2px 7px rgba(10,25,45,.08);font-family:"Segoe UI",Arial,sans-serif}
+        .last-update-dot{width:10px;height:10px;flex:0 0 10px;border-radius:50%;background:#20b879;box-shadow:0 0 0 3px rgba(32,184,121,.13)}
+        .last-update-copy{display:flex;flex-direction:column;gap:3px;min-width:0}
+        .last-update-copy strong{font-size:13px;font-weight:700;line-height:1.3;letter-spacing:.1px}
+        .last-update-copy small{font-size:15px;font-weight:650;line-height:1.35;font-variant-numeric:tabular-nums}
+        .last-update-copy .last-update-quote{font-size:13px;font-weight:500;opacity:.82}
         .last-quotes-update.is-pending .last-update-dot{background:#d39a32;box-shadow:0 0 0 3px rgba(211,154,50,.14)}
         .last-quotes-update.is-error .last-update-dot{background:#d9534f;box-shadow:0 0 0 3px rgba(217,83,79,.14)}
         body.dark-mode .last-quotes-update{background:#1b2b3d;border-color:#40546c;color:#edf4fc;box-shadow:0 2px 8px rgba(0,0,0,.18)}
