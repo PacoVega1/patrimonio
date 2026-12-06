@@ -87,7 +87,7 @@ function brandDomain(name,kind='product'){
  const rules=[
   [/bbva/,'bbva.com'],[/indra/,'indra.es'],[/repsol/,'repsol.com'],[/telef[oó]nica|telefonica/,'telefonica.com'],
   [/caixabank|cabk/,'caixabank.es'],[/bankinter/,'bankinter.com'],[/trade republic/,'traderepublic.com'],
-  [/myinvestor/,'myinvestor.es'],[/openbank/,'openbank.es'],[/ing\b/,'ing.es'],[/fidelity/,'fidelity.com'],
+  [/myinvestor/,'myinvestor.es'],[/openbank/,'openbank.es'],[/ing\b/,'ing.es'],
   [/vanguard/,'vanguard.com'],[/ishares|blackrock/,'ishares.com'],[/goldman/,'goldmansachs.com'],
   [/ftse global|vanguard/,'vanguard.com'],[/bankinter/,'bankinter.com']
  ];
@@ -95,7 +95,7 @@ function brandDomain(name,kind='product'){
 }
 function brandMark(name,kind='product'){
  const label=String(name||'?').trim(),initials=(label.match(/[A-Za-zÁÉÍÓÚÜÑ0-9]+/g)||['?']).slice(0,2).map(x=>x[0]).join('').toUpperCase();
- const isBankinter=/bankinter/i.test(label),n=label.toLowerCase();
+ const isBankinter=/bankinter/i.test(label),isFidelity=/fidelity/i.test(label),n=label.toLowerCase();
  const telefonica=/telef[oó]nica|telefonica/.test(n);
  const logos=[
   [/bbva/,'https://commons.wikimedia.org/wiki/Special:FilePath/BBVA_logo_2025.svg'],
@@ -103,8 +103,8 @@ function brandMark(name,kind='product'){
   [/indra/,'https://commons.wikimedia.org/wiki/Special:FilePath/Indra-Sistemas-Logo.svg']
  ];
  const logo=logos.find(([re])=>re.test(n))?.[1]||null;
- const domain=isBankinter?null:brandDomain(label,kind),src=logo||(domain?'https://www.google.com/s2/favicons?domain='+encodeURIComponent(domain)+'&sz=128':null);
- const fallback='<span class="brand-fallback '+(isBankinter?'brand-bankinter':'')+'"'+(src?' style="display:none"':'')+'>'+(isBankinter?'bk.':esc(initials))+'</span>';
+ const domain=(isBankinter||isFidelity)?null:brandDomain(label,kind),src=logo||(domain?'https://www.google.com/s2/favicons?domain='+encodeURIComponent(domain)+'&sz=128':null);
+ const fallback='<span class="brand-fallback '+(isBankinter?'brand-bankinter':'')+'"'+(src?' style="display:none"':'')+'>'+(isBankinter?'bk.':isFidelity?'FID':esc(initials))+'</span>';
  const telefonicaMark='<svg class="telefonica-mark" viewBox="0 0 100 100" role="img" aria-label="Telefónica"><g fill="#0066FF"><circle cx="20" cy="20" r="13"/><circle cx="50" cy="20" r="13"/><circle cx="80" cy="20" r="13"/><circle cx="50" cy="50" r="13"/><circle cx="50" cy="80" r="13"/></g></svg>';
  return '<span class="brand-mark '+(kind==='entity'?'brand-entity':'brand-product')+'">'+(telefonica?telefonicaMark:src?'<img src="'+src+'" alt="'+esc(label)+'" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'grid\'">'+fallback:fallback)+'</span>';
 }
