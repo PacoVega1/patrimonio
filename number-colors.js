@@ -24,6 +24,13 @@
     body.dark-mode .dash-negative,
     body.dark-mode .dash-card .dash-negative{color:#ff8585!important}
 
+    /* Detalle por categorías: los colores inline de app.js deben prevalecer
+       sobre la regla general que pinta las celdas de las tablas en blanco. */
+    body.dark-mode .ptable td[style*="#16C784"],
+    body.dark-mode .category-head .category-metric b[style*="#16C784"]{color:#55e39a!important}
+    body.dark-mode .ptable td[style*="#EA5455"],
+    body.dark-mode .category-head .category-metric b[style*="#EA5455"]{color:#ff8585!important}
+
     /* Métricas de entidad/categoría que se generan con color inline */
     body.dark-mode .category-metric b[style*="#16834b"]{color:#55e39a!important}
     body.dark-mode .category-metric b[style*="#c43b32"]{color:#ff8585!important}
