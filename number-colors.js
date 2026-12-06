@@ -6,6 +6,11 @@
   const style=document.createElement('style');
   style.id='patrimonio-number-colors';
   style.textContent=`
+    /* Diferencias por producto en el detalle por categorías.
+       Selector deliberadamente específico para prevalecer sobre estilos de tabla. */
+    html body .ptable tbody tr td.gain{color:#55e39a!important}
+    html body .ptable tbody tr td.loss{color:#ff8585!important}
+
     /* Modo claro: se conservan exactamente los colores actuales */
     .gain,.dash-positive{color:#16834b!important}
     .loss,.dash-negative{color:#c43b32!important}
