@@ -177,6 +177,16 @@
       color:#f4f7fc!important;
       font-weight:650!important;
     }
+
+    /* Sobrescribe el blanco general únicamente en las celdas con resultado. */
+    body.dark-mode .ptable tbody td:nth-child(n+2):nth-child(-n+9).gain,
+    body.dark-mode .history tbody td:not(:first-child).gain{
+      color:#55e39a!important;
+    }
+    body.dark-mode .ptable tbody td:nth-child(n+2):nth-child(-n+9).loss,
+    body.dark-mode .history tbody td:not(:first-child).loss{
+      color:#ff8585!important;
+    }
     body.dark-mode .ptable th,body.dark-mode .history th{
       color:#e0e9f5!important;
     }
