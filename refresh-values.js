@@ -94,17 +94,19 @@
       const style = document.createElement('style');
       style.id = 'refreshValuesResponsiveStyle';
       style.textContent = `
-        .last-quotes-update{display:flex;align-items:center;justify-content:center;gap:12px;width:max-content;max-width:calc(100% - 24px);box-sizing:border-box;margin:3px auto 14px;padding:11px 20px;border:1px solid #cbd9e9;border-radius:12px;background:#f2f6fb;color:#21364f;text-align:left;box-shadow:0 2px 7px rgba(10,25,45,.08);font-family:"Segoe UI",Arial,sans-serif}
-        .last-update-dot{width:10px;height:10px;flex:0 0 10px;border-radius:50%;background:#20b879;box-shadow:0 0 0 3px rgba(32,184,121,.13)}
-        .last-update-copy{display:flex;flex-direction:column;gap:3px;min-width:0}
-        .last-update-copy strong{font-size:13px;font-weight:700;line-height:1.3;letter-spacing:.1px}
-        .last-update-copy small{font-size:15px;font-weight:650;line-height:1.35;font-variant-numeric:tabular-nums}
-        .last-update-copy .last-update-quote{font-size:13px;font-weight:500;opacity:.82}
+        .last-quotes-update{display:flex;align-items:center;justify-content:center;gap:13px;width:max-content;max-width:calc(100% - 24px);box-sizing:border-box;margin:4px auto 15px;padding:13px 23px;border:1px solid #b9cce2;border-radius:13px;background:#f4f7fc;color:#172d46;text-align:left;box-shadow:0 3px 9px rgba(10,25,45,.11);font-family:"Segoe UI",Arial,sans-serif}
+        .last-update-dot{width:11px;height:11px;flex:0 0 11px;border-radius:50%;background:#20b879;box-shadow:0 0 0 3px rgba(32,184,121,.15)}
+        .last-update-copy{display:flex;flex-direction:column;gap:4px;min-width:0}
+        .last-update-copy strong{font-size:14px;font-weight:700;line-height:1.35;letter-spacing:.1px;color:#18324e}
+        .last-update-copy small{font-size:16px;font-weight:700;line-height:1.4;font-variant-numeric:tabular-nums;color:#18324e}
+        .last-update-copy .last-update-quote{font-size:14px;font-weight:600;opacity:1;color:#405a76}
         .last-quotes-update.is-pending .last-update-dot{background:#d39a32;box-shadow:0 0 0 3px rgba(211,154,50,.14)}
         .last-quotes-update.is-error .last-update-dot{background:#d9534f;box-shadow:0 0 0 3px rgba(217,83,79,.14)}
-        body.dark-mode .last-quotes-update{background:#1b2b3d;border-color:#40546c;color:#edf4fc;box-shadow:0 2px 8px rgba(0,0,0,.18)}
-        body.dark-mode .last-update-copy small{color:#d9e7f7}
-        @media(max-width:600px){#refreshValuesBtn{font-size:12px;padding:9px 10px}.top{flex-wrap:wrap}.last-quotes-update{width:calc(100% - 20px);max-width:none;margin:3px 10px 12px;padding:9px 12px}}
+        body.dark-mode .last-quotes-update{background:#20334a;border-color:#59718d;color:#f5f8fd;box-shadow:0 3px 9px rgba(0,0,0,.22)}
+        body.dark-mode .last-update-copy strong{color:#ffffff}
+        body.dark-mode .last-update-copy small{color:#f0f5fc}
+        body.dark-mode .last-update-copy .last-update-quote{color:#d9e6f5}
+        @media(max-width:600px){#refreshValuesBtn{font-size:12px;padding:9px 10px}.top{flex-wrap:wrap}.last-quotes-update{width:calc(100% - 20px);max-width:none;margin:3px 10px 12px;padding:11px 14px}.last-update-copy strong{font-size:13px}.last-update-copy small{font-size:15px}.last-update-copy .last-update-quote{font-size:13px}}
       `;
       document.head.appendChild(style);
     }
