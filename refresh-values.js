@@ -16,7 +16,7 @@
       label.id = 'lastQuotesUpdate';
       label.className = 'last-quotes-update';
       tabs.parentNode.insertBefore(label, tabs);
-      label.textContent = 'Última actualización de Patrimonio: pendiente';
+      label.innerHTML = '<span class="last-update-dot" aria-hidden="true"></span><span class="last-update-copy"><strong>Patrimonio actualizado</strong><small>Consultando última actualización…</small></span>';
     }
     return label;
   }
@@ -34,7 +34,8 @@
       if (r.error) throw r.error;
       const value = r.data && r.data[0] && r.data[0].ultima_respuesta_correcta;
       if (!value) {
-        label.textContent = 'Última actualización de Patrimonio: sin actualizaciones registradas';
+        label.querySelector('small').textContent = 'Todavía no hay actualizaciones registradas';
+        label.classList.add('is-pending');
         label.title = 'Todavía no hay una actualización correcta registrada.';
         return;
       }
@@ -42,10 +43,12 @@
         day:'2-digit',month:'2-digit',year:'numeric',
         hour:'2-digit',minute:'2-digit',hourCycle:'h23'
       }).format(new Date(value));
-      label.textContent = 'Última actualización de Patrimonio: ' + stamp;
-      label.title = 'Fecha y hora del último dato actualizado correctamente.';
+      label.querySelector('small').textContent = stamp;
+      label.classList.remove('is-pending','is-error');
+      label.title = 'Momento en que Patrimonio recibió y guardó correctamente los últimos datos. Cada producto conserva su propia fecha de cotización.';
     } catch (e) {
-      label.textContent = 'Última actualización de Patrimonio: no disponible';
+      label.querySelector('small').textContent = 'No se pudo consultar la fecha';
+      label.classList.add('is-error');
       label.title = 'No se pudo consultar la fecha de la última actualización real.';
     }
   }
@@ -75,7 +78,18 @@
     if (!document.getElementById('refreshValuesResponsiveStyle')) {
       const style = document.createElement('style');
       style.id = 'refreshValuesResponsiveStyle';
-      style.textContent = '.last-quotes-update{display:table;text-align:center;color:#244f86;font-size:15px;font-weight:700;line-height:1.4;margin:2px auto 13px;padding:7px 16px;background:#e8eff8;border:1px solid #d3e0f1;border-radius:20px;font-variant-numeric:tabular-nums;letter-spacing:.1px}@media(max-width:600px){#refreshValuesBtn{font-size:12px;padding:9px 10px}.top{flex-wrap:wrap}.last-quotes-update{display:block;text-align:center;font-size:14px;margin:3px 8px 12px;padding:8px 10px}}';
+      style.textContent = `
+        .last-quotes-update{display:flex;align-items:center;justify-content:center;gap:11px;width:max-content;max-width:calc(100% - 24px);box-sizing:border-box;margin:3px auto 14px;padding:9px 17px;border:1px solid #cbd9e9;border-radius:12px;background:#f2f6fb;color:#21364f;text-align:left;box-shadow:0 2px 7px rgba(10,25,45,.08);font-family:"Segoe UI",Arial,sans-serif}
+        .last-update-dot{width:9px;height:9px;flex:0 0 9px;border-radius:50%;background:#20b879;box-shadow:0 0 0 3px rgba(32,184,121,.13)}
+        .last-update-copy{display:flex;flex-direction:column;gap:2px;min-width:0}
+        .last-update-copy strong{font-size:12px;font-weight:700;line-height:1.25;letter-spacing:.15px}
+        .last-update-copy small{font-size:14px;font-weight:650;line-height:1.3;font-variant-numeric:tabular-nums}
+        .last-quotes-update.is-pending .last-update-dot{background:#d39a32;box-shadow:0 0 0 3px rgba(211,154,50,.14)}
+        .last-quotes-update.is-error .last-update-dot{background:#d9534f;box-shadow:0 0 0 3px rgba(217,83,79,.14)}
+        body.dark-mode .last-quotes-update{background:#1b2b3d;border-color:#40546c;color:#edf4fc;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+        body.dark-mode .last-update-copy small{color:#d9e7f7}
+        @media(max-width:600px){#refreshValuesBtn{font-size:12px;padding:9px 10px}.top{flex-wrap:wrap}.last-quotes-update{width:calc(100% - 20px);max-width:none;margin:3px 10px 12px;padding:9px 12px}}
+      `;
       document.head.appendChild(style);
     }
   }
