@@ -26,9 +26,9 @@
 
     /* Detalle por categorías: los colores inline de app.js deben prevalecer
        sobre la regla general que pinta las celdas de las tablas en blanco. */
-    body.dark-mode .ptable td[style*="#16C784"],
+    .ptable td[style*="#16C784"]{color:#55e39a!important}
+    .ptable td[style*="#EA5455"]{color:#ff8585!important}
     body.dark-mode .category-head .category-metric b[style*="#16C784"]{color:#55e39a!important}
-    body.dark-mode .ptable td[style*="#EA5455"],
     body.dark-mode .category-head .category-metric b[style*="#EA5455"]{color:#ff8585!important}
 
     /* Métricas de entidad/categoría que se generan con color inline */
