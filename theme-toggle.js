@@ -227,6 +227,23 @@
       font-weight:700!important;
       line-height:1.35!important;
     }
+    /* Encabezados visibles en las tablas de dividendos, en ambos temas */
+    #dividendCashGrid thead th,#dividendSharesGrid thead th{
+      background:#eaf0f7!important;
+      color:#20324a!important;
+      font-size:12px!important;
+      font-weight:850!important;
+      line-height:1.3!important;
+      padding:8px 7px!important;
+      border:1px solid #aebed1!important;
+      white-space:nowrap!important;
+    }
+    body.dark-mode #dividendCashGrid thead th,
+    body.dark-mode #dividendSharesGrid thead th{
+      background:#2b3c52!important;
+      color:#f1f5fb!important;
+      border-color:#52647b!important;
+    }
     body.dark-mode .category-head h3,
     body.dark-mode .entity-investment-title h3,
     body.dark-mode .entity-accounts-title h3{
