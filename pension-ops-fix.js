@@ -35,7 +35,7 @@ function capitalMovement(o){
   const gross=N(o.importe_bruto);
   const amount=net!==0?net:gross;
   if(tipo==='aportacion')return amount!==0?Math.abs(amount):Math.abs(N(o.cantidad)*N(o.precio_unitario));
-  if(tipo==='traspaso')return amount<0?amount:0; // El traspaso recibido no es aportación personal; el saliente sí resta capital.
+  if(tipo==='traspaso')return amount<0||o.producto_id==='c59106c3-587f-49cf-b99d-983b5dcb4b4a'?amount:0; // En Destino 2030 se incorpora el traspaso recibido de Oportunidad; otros traspasos entrantes conservan su tratamiento.
   if(tipo==='compra')return amount!==0?Math.abs(amount):Math.abs(N(o.cantidad)*N(o.precio_unitario));
   if(tipo==='venta')return -Math.abs(amount);
   return 0;
