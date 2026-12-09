@@ -22,7 +22,7 @@ function costBasis(id){
   for(const o of ops){
    const t=o.tipo_operacion||'',q=Math.abs(Number(o.cantidad)||0),amount=Number(o.importe_neto)||Number(o.importe_bruto)||0,pu=Number(o.precio_unitario)||0;
    if(t==='Aportacion'||t==='Aportación'){totalQty+=q;totalCost+=amount!==0?Math.abs(amount):q*pu}
-   else if(t==='Traspaso'){totalQty+=Number(o.cantidad)||0;if(amount<0)totalCost+=amount}
+   else if(t==='Traspaso'){totalQty+=Number(o.cantidad)||0;totalCost+=amount}
    else if(t==='Ajuste de posición')totalQty+=Number(o.cantidad)||0;
    else if(t==='Venta')totalQty-=q;
    else if(t==='Acciones liberadas'||t==='Dividendo en acciones'||t==='Split')totalQty+=q;
