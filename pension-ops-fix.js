@@ -35,7 +35,7 @@ function capitalMovement(o){
   const gross=N(o.importe_bruto);
   const amount=net!==0?net:gross;
   if(tipo==='aportacion')return amount!==0?Math.abs(amount):Math.abs(N(o.cantidad)*N(o.precio_unitario));
-  if(tipo==='traspaso')return amount; // El traspaso recibido aumenta el capital del plan y el saliente lo reduce; no cuenta como aportación personal.
+  if(tipo==='traspaso')return amount<0?amount:0; // El traspaso recibido no es aportación personal; el saliente sí resta capital.
   if(tipo==='compra')return amount!==0?Math.abs(amount):Math.abs(N(o.cantidad)*N(o.precio_unitario));
   if(tipo==='venta')return -Math.abs(amount);
   return 0;
