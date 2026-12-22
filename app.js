@@ -205,12 +205,20 @@ async function saveMultiDividends(){
     const op=await db.from('operaciones').insert({...opData,user_id:S.user.id}).select('id').single();
     if(op.error)throw op.error;opId=op.data.id;
    }
-   const linkedDividend=opId?(S.dv||[]).find(v=>v.operacion_id===opId):null;
    const dividendData={user_id:S.user.id,producto_id:p.row.producto_id,operacion_id:opId,fecha_pago:d.fecha,tipo_dividendo:d.tipo,cantidad_titulos:null,dividendo_por_titulo:null,importe_bruto:d.bruto,retencion_fiscal:d.ret,comision:d.fee,importe_neto:d.net,acciones_recibidas:d.shares,valor_accion_recibida:d.shareValue,valor_total_acciones:d.shares*d.shareValue,coste_adquisicion_acciones:0,moneda:'EUR',observaciones:d.obs||null};
-   const result=linkedDividend
-    ?await db.from('dividendos').update(dividendData).eq('id',linkedDividend.id).eq('user_id',S.user.id)
-    :await db.from('dividendos').insert(dividendData);
-   if(result.error)throw result.error;
+   // Consultar la base de datos en cada guardado: S.dv puede estar desactualizado.
+   const existingDividend=await db.from('dividendos').select('id').eq('operacion_id',opId).eq('user_id',S.user.id).maybeSingle();
+   if(existingDividend.error)throw existingDividend.error;
+   let result;
+   if(existingDividend.data){
+    result=await db.from('dividendos').update(dividendData).eq('id',existingDividend.data.id).eq('user_id',S.user.id).select('id').maybeSingle();
+    if(result.error)throw result.error;
+    if(!result.data)throw new Error('No se actualizó el dividendo vinculado. No se ha confirmado la conciliación.');
+   }else{
+    result=await db.from('dividendos').insert(dividendData).select('id').single();
+    if(result.error)throw result.error;
+    if(!result.data?.id)throw new Error('No se pudo verificar el nuevo registro de Dividendos.');
+   }
   }
   closeM();await load();alert('Conciliación completada: se ha conservado un único movimiento y los datos elegidos se han sincronizado entre Dividendos y Operaciones.');
  }catch(e){if(btn)btn.disabled=false;alert('No se pudo completar la conciliación. No repitas la introducción sin revisar primero ambos históricos. Detalle: '+(e.message||e))}
